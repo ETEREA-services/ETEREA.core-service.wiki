@@ -1,0 +1,1155 @@
+# Issues Cerrados - Servicio Core
+
+## #74: feat(transferencias): implementar regeneración de transferencias entr…
+**Creado:** 2025-02-25T14:46:54+00:00
+**Cerrado:** 2025-02-25T14:47:27+00:00
+
+**Milestone:** Módulo Contable
+
+**Labels:** documentation, enhancement
+
+…e negocios
+
+- Agregar endpoints para transferencias:
+  - GET /transferencia/unique/{negocioIdDesde}/{negocioIdHasta}/{numeroTransferencia}
+  - GET /transferencias/unique/{negocioIdDesde}/{negocioIdHasta}/{numeroTransferencia}
+  - POST /transferencias/regenerate
+
+- Implementar servicios:
+  - TransferenciaService: búsqueda por parámetros únicos
+  - TransferenciasService: regeneración de transferencias
+  - CuentaMovimientoFirmaService: validación de asientos
+
+- Agregar modelos y DTOs:
+  - TransferenciaDto: mapeo de transferencias
+  - TransferenciaWrapperDto: agrupación de datos
+  - Excepciones específicas para validación
+
+- Mejorar logging:
+  - Agregar trazabilidad detallada
+  - Logging de objetos JSON
+  - Mensajes de debug para operaciones críticas
+
+BREAKING CHANGES:
+- Nuevo endpoint POST /transferencias/regenerate requiere TransferenciaWrapperDto
+- Validaciones adicionales en transferencias entre negocios
+
+Closes #73
+
+---
+
+## #73: Optimización del manejo de cotizaciones y precisión decimal
+**Creado:** 2025-02-25T14:17:45+00:00
+**Cerrado:** 2025-02-25T14:47:29+00:00
+
+**Milestone:** Módulo Contable
+
+**Labels:** documentation, enhancement
+
+# Optimización del manejo de cotizaciones y precisión decimal
+
+## Descripción
+Se requiere optimizar el manejo de cotizaciones de monedas y mejorar la precisión decimal en los cálculos financieros para garantizar mayor exactitud en las operaciones.
+
+## Objetivos
+1. Cambiar el tipo de dato de cotizaciones de BigDecimal a Double para mejorar performance
+2. Aumentar la precisión decimal en cálculos de movimientos
+3. Mejorar el logging de operaciones de cotización
+4. Optimizar código relacionado
+
+## Cambios Técnicos Necesarios
+
+### Modelo de Datos
+- Modificar MonedaCotizacion.cotizacion: BigDecimal? -> Double?
+- Actualizar constructores y builders
+- Adaptar valores por defecto (BigDecimal.ONE -> 1.0)
+
+### Precisión Decimal
+- CuentaMovimientoMonedaRepository: ROUND(4) -> ROUND(5)
+- CuentaMovimientoAperturaMonedaRepository: ROUND(4) -> ROUND(5)
+
+### Logging
+- Mejorar logging en MonedaCotizacionService
+- Agregar logging de conversiones ARS <-> moneda
+- Mejorar mensajes de error
+
+### Optimizaciones
+- Remover constructor privado innecesario de ArticuloDto
+- Extraer variable cotizacion para mejor legibilidad
+- Agregar anotación @Slf4j
+
+## Impacto
+- **Breaking Change**: Cambio en tipo de dato de cotizaciones
+- Mayor precisión en cálculos financieros
+- Mejor trazabilidad de operaciones
+- Código más mantenible
+
+## Criterios de Aceptación
+1. Tests unitarios actualizados y pasando
+2. No hay pérdida de precisión en cálculos
+3. Logging mejorado y funcionando
+4. Documentación actualizada
+
+## Etiquetas
+- breaking-change
+- enhancement
+- optimization
+
+---
+
+## #72: refactor(monedas): optimizar manejo de cotizaciones y precisión decimal
+**Creado:** 2025-02-07T11:48:14+00:00
+**Cerrado:** 2025-02-07T11:48:28+00:00
+
+**Milestone:** Módulo Contable
+
+**Labels:** bug, enhancement
+
+- Cambiar tipo de cotización:
+  - MonedaCotizacion.cotizacion: BigDecimal? -> Double?
+  - Actualizar constructores y builders
+  - Adaptar valores por defecto (BigDecimal.ONE -> 1.0)
+
+- Aumentar precisión decimal:
+  - CuentaMovimientoMonedaRepository: ROUND(4) -> ROUND(5)
+  - CuentaMovimientoAperturaMonedaRepository: ROUND(4) -> ROUND(5)
+  - Mejorar exactitud en cálculos financieros
+
+- Mejorar logging en MonedaCotizacionService:
+  - Agregar logDetalleCotizacion()
+  - Logging de conversiones ARS <-> moneda
+  - Mejorar mensajes de error
+
+- Optimizar código:
+  - Remover constructor privado de ArticuloDto
+  - Extraer variable cotizacion para mejor legibilidad
+  - Agregar anotación @Slf4j
+
+BREAKING CHANGES:
+- MonedaCotizacion.cotizacion ahora usa Double en lugar de BigDecimal
+- Aumentada precisión decimal en cálculos de movimientos de 4 a 5 decimales
+
+Closes #71
+
+---
+
+## #71: Optimizar manejo de cotizaciones y precisión decimal
+**Creado:** 2025-02-07T11:43:22+00:00
+**Cerrado:** 2025-02-07T11:48:29+00:00
+
+**Milestone:** Módulo Contable
+
+**Labels:** bug, enhancement
+
+refactor(monedas): Optimizar manejo de cotizaciones y precisión decimal
+
+Mejorar el manejo de cotizaciones y precisión decimal en el sistema:
+
+Cambios principales:
+- Cambiar tipo de cotización de BigDecimal a Double para mejor compatibilidad con API BCRA
+- Aumentar precisión decimal en cálculos de movimientos (4 a 5 decimales)
+- Mejorar logging de cotizaciones
+
+Cambios específicos:
+- MonedaCotizacion:
+  - Cambiar cotizacion: BigDecimal? a Double?
+  - Actualizar constructor y builder
+  - Mantener compatibilidad con API BCRA
+
+- Repositorios:
+  - Aumentar precisión ROUND a 5 decimales en CuentaMovimientoMonedaRepository
+  - Aumentar precisión ROUND a 5 decimales en CuentaMovimientoAperturaMonedaRepository
+  - Optimizar queries SQL
+
+- MonedaCotizacionService:
+  - Agregar logging detallado de cotizaciones
+  - Mejorar manejo de errores
+  - Optimizar cálculos de conversión
+
+- Otros:
+  - Remover constructor privado innecesario en ArticuloDto
+  - Mejorar documentación y logging
+
+La mayor precisión decimal y el mejor manejo de tipos mejorará la exactitud en cálculos financieros.
+
+---
+
+## #70: fix(api): mejorar manejo de errores y logging en impresión fiscal
+**Creado:** 2025-02-06T14:57:06+00:00
+**Cerrado:** 2025-02-06T14:57:15+00:00
+
+**Labels:** bug
+
+- Optimizar manejo de errores HTTP:
+  - Agregar ResponseStatusException en ComprobanteController
+  - Validar objetos nulos con Objects.requireNonNull()
+  - Mejorar propagación de excepciones específicas
+
+- Refactorizar logging en ImpresionFiscalService:
+  - Extraer logClienteMovimientoPrevio()
+  - Extraer logComprobante()
+  - Extraer logImpresionFiscal()
+  - Mejorar mensajes de error en JsonProcessingException
+
+- Resolver LazyInitializationException:
+  - Cambiar fetch type a EAGER en ClienteMovimientoPrevio
+  - Optimizar carga de articuloMovimientoPrevios
+  - Prevenir errores de serialización JSON
+
+- Limpiar código:
+  - Remover sintaxis redundante en ResponseEntity
+  - Mejorar formato y legibilidad
+  - Agregar logging de debug en servicios críticos
+
+BREAKING CHANGE: ClienteMovimientoPrevio.articuloMovimientoPrevios ahora usa FetchType.EAGER
+
+Closes #69
+
+---
+
+## #69: Mejorar manejo de errores y logging en impresión fiscal
+**Creado:** 2025-02-06T14:55:45+00:00
+**Cerrado:** 2025-02-06T14:57:17+00:00
+
+**Labels:** bug
+
+fix(api): Mejorar manejo de errores y logging en impresión fiscal
+
+Optimizar el manejo de errores y logging en el módulo de impresión fiscal:
+
+- Mejorar manejo de errores:
+  - Agregar ResponseStatusException para errores HTTP 404
+  - Validar objetos nulos con Objects.requireNonNull()
+  - Mejorar mensajes de error en excepciones
+
+- Refactorizar logging:
+  - Extraer métodos de logging a funciones dedicadas
+  - Agregar logging detallado para debugging
+  - Mejorar mensajes de error en JsonProcessingException
+
+- Optimizar carga de datos:
+  - Cambiar fetch type a EAGER para articuloMovimientoPrevios
+  - Evitar LazyInitializationException en ClienteMovimientoPrevio
+  - Mejorar performance de carga de relaciones
+
+- Limpiar código:
+  - Remover código redundante
+  - Mejorar formato de ResponseEntity
+  - Agregar documentación de métodos
+
+Resolverá problemas de:
+- LazyInitializationException al serializar respuestas
+- Manejo inconsistente de errores HTTP
+- Logging insuficiente para debugging
+
+Related: #45, #52
+
+---
+
+## #68: feat(api): implementar HATEOAS y gestión de rubros/artículos
+**Creado:** 2025-02-05T23:29:47+00:00
+**Cerrado:** 2025-02-05T23:30:02+00:00
+
+**Milestone:** Módulo Contable
+
+**Labels:** enhancement, feature
+
+- Agregar soporte HATEOAS:
+  - Configurar HAL como formato hipermedia
+  - Implementar EntityModel y CollectionModel
+  - Agregar enlaces de navegación entre recursos
+  - Configurar paginación global (max 100 items)
+
+- Mejorar gestión de rubros:
+  - Crear modelo Rubro y RubroListaPrecio
+  - Implementar RubroListaPrecioController
+  - Agregar endpoints CRUD
+  - Manejar excepciones específicas
+
+- Optimizar gestión de artículos:
+  - Migrar IDs a UUID
+  - Agregar búsqueda por rubro
+  - Mejorar paginación y ordenamiento
+  - Implementar operaciones CRUD
+
+- Mejoras técnicas:
+  - Desactivar Open Session in View
+  - Configurar manejo de errores HTTP
+  - Optimizar validaciones de entidades
+  - Agregar documentación HAL
+
+BREAKING CHANGES:
+- ArticuloListaPrecio.articuloListaPrecioId ahora usa UUID
+- Las respuestas ahora incluyen enlaces HAL
+- La paginación tiene límite de 100 items
+
+Closes #67
+
+---
+
+## #67: Implementar HATEOAS y mejorar gestión de rubros y artículos
+**Creado:** 2025-02-05T23:27:53+00:00
+**Cerrado:** 2025-02-05T23:30:03+00:00
+
+**Milestone:** Módulo Contable
+
+**Labels:** enhancement, feature
+
+feat(api): Implementar HATEOAS y mejorar gestión de rubros y artículos
+
+Agregar soporte HATEOAS y mejorar la gestión de rubros y artículos en la API REST:
+
+Cambios principales:
+- Habilitar soporte HATEOAS con HAL
+- Implementar paginación configurable globalmente
+- Agregar manejo de excepciones específicas
+- Migrar IDs a UUID donde corresponda
+
+Nuevas funcionalidades:
+- Endpoint para gestionar rubros de lista de precios
+- Búsqueda paginada de artículos por rubro
+- Operaciones CRUD para rubros y artículos
+- Enlaces HAL para navegación entre recursos
+
+Mejoras técnicas:
+- Configuración de paginación global (max 100 items)
+- Desactivar Open Session in View
+- Manejo de errores con ResponseStatusException
+- Validaciones de entidades
+
+Modelos agregados:
+- Rubro
+- RubroListaPrecio
+- RubroListaPrecioException
+
+La API ahora soporta navegación hipermedia y mejor gestión de recursos relacionados, facilitando el consumo por parte de los clientes.
+
+Related: #65
+
+---
+
+## #66: feat(currency): implement exchange rate management system
+**Creado:** 2025-02-03T23:49:49+00:00
+**Cerrado:** 2025-02-03T23:50:05+00:00
+
+**Milestone:** Módulo Contable
+
+**Labels:** enhancement, feature
+
+- Add BCRA API integration for automatic rate fetching
+- Create currency exchange rate entities and repositories
+- Implement account movement currency conversion
+- Add historical rate filling functionality
+- Include orphaned record cleanup
+- Update dependencies for better stability
+- Configure SSL and CORS policies
+
+Performance improvements:
+- Add Caffeine caching support
+- Implement batch processing for large datasets
+- Optimize database queries
+
+Breaking changes:
+- Update Spring Boot to 3.4.2
+- Update Kotlin to 2.1.10
+- Modify database schema for currency support
+
+Closes #65
+
+---
+
+## #65: Integration of Currency Exchange Rate Management System
+**Creado:** 2025-02-03T23:46:42+00:00
+**Cerrado:** 2025-02-03T23:50:07+00:00
+
+**Milestone:** Módulo Contable
+
+**Labels:** enhancement, feature
+
+## Description
+Implementation of a new currency exchange rate management system that includes automatic rate fetching from BCRA API and conversion of account movements to different currencies.
+
+## Key Features
+- Currency exchange rate management with BCRA API integration
+- Historical exchange rate tracking and filling gaps
+- Account movement conversion to different currencies
+- Orphaned record cleanup functionality
+- Special handling for Argentine Peso (ARS) exchange rates
+
+## Technical Details
+- Added new entities:
+  - MonedaCotizacion (Currency Exchange Rate)
+  - CuentaMovimientoMoneda (Account Movement in Currency)
+  - CuentaMovimientoAperturaMoneda (Opening Account Movement in Currency)
+- Implemented BCRA API integration with SSL support
+- Added batch processing capabilities
+- Transaction management for data consistency
+- Caching support added through Caffeine
+
+## Dependencies Updated
+- Spring Boot: 3.4.2
+- Kotlin: 2.1.10
+- MySQL Connector: 9.2.0
+- SpringDoc OpenAPI: 2.8.4
+- Added Caffeine Cache: 3.2.0
+
+## API Endpoints Added
+- `/api/core/monedaCotizacion/*` - Currency exchange rate management
+- `/api/core/balance/cotizacion/*` - Balance conversion operations
+- `/api/core/moneda/*` - Currency management
+
+## Testing Required
+- [ ] BCRA API integration
+- [ ] Exchange rate calculations
+- [ ] Historical data filling
+- [ ] Currency conversions
+- [ ] Orphaned record cleanup
+- [ ] Performance under load
+
+## Security Considerations
+- SSL configuration for BCRA API
+- CORS policy updates
+- API endpoint security
+
+## Related
+- Depends on BCRA API availability
+- Affects financial reporting systems
+- Impacts balance calculations
+
+---
+
+## #64: Eliminación de copia de actualización de precios
+**Creado:** 2025-01-07T17:40:49+00:00
+**Cerrado:** 2025-01-07T17:40:56+00:00
+
+Sin descripción
+
+---
+
+## #63: feat(articulos): implementar actualización de artículos
+**Creado:** 2024-12-22T22:39:51+00:00
+**Cerrado:** 2024-12-22T22:40:04+00:00
+
+- Agregar endpoint PUT /articulos/{articuloId}
+- Implementar lógica de actualización en ArticuloService
+- Agregar método update en ArticuloClient
+- Modificar modelo Articulo para incluir builder pattern
+- Actualizar ArticuloDto para soportar actualizaciones
+
+La actualización permite modificar:
+- descripción
+- precioVentaSinIva
+- precioVentaConIva
+
+BREAKING CHANGE: Se modificó la estructura del ArticuloDto para incluir autoNumericoId
+
+---
+
+## #62: Implementación de funcionalidad de actualización de artículos
+**Creado:** 2024-12-22T22:14:45+00:00
+**Cerrado:** 2024-12-22T22:40:05+00:00
+
+**Labels:** enhancement
+
+# Implementación de funcionalidad de actualización de artículos
+
+## Descripción
+Se requiere implementar la funcionalidad de actualización de artículos que permita modificar los datos de un artículo existente, específicamente los campos de descripción, precio de venta sin IVA y precio de venta con IVA.
+
+## Cambios Realizados
+- Se agregó el endpoint PUT `/articulos/{articuloId}` para actualizar artículos
+- Se implementó la lógica de actualización en el servicio de artículos
+- Se agregó el método de actualización en el cliente de artículos
+- Se modificó el modelo de Articulo para incluir un builder pattern
+- Se actualizó el DTO de artículos para soportar la actualización
+
+## Detalles Técnicos
+- El endpoint acepta el ID del artículo como parámetro de ruta y el objeto artículo en el cuerpo de la petición
+- La actualización solo modifica los campos:
+  - descripción
+  - precioVentaSinIva
+  - precioVentaConIva
+- Se implementaron validaciones para verificar la existencia del artículo antes de actualizarlo
+- Se agregó logging para rastrear las actualizaciones
+
+## Pruebas Sugeridas
+1. Actualizar un artículo existente con nuevos valores
+2. Intentar actualizar un artículo inexistente (debe devolver error)
+3. Verificar que solo se actualicen los campos especificados
+4. Validar que los logs muestren la información correcta de los cambios
+
+## Documentación Adicional
+La funcionalidad está integrada con el sistema de replicación existente, permitiendo que las actualizaciones se propaguen a través de los diferentes negocios cuando sea necesario.
+
+---
+
+## #61: feat(billing): add diferenciaWeb field for web-invoice amount control
+**Creado:** 2024-12-21T23:06:55+00:00
+**Cerrado:** 2024-12-21T23:07:17+00:00
+
+- Add diferenciaWeb BigDecimal field to ReservaContext
+- Update Spring Boot from 3.4.0 to 3.4.1
+- Refactor logging logic in MakeFacturaProgramaDiaService
+- Calculate and store difference between web order and invoice amounts
+- Initialize diferenciaWeb field in VouchersService
+
+Issue: #[número-del-issue]
+
+---
+
+## #60: Agregar campo diferenciaWeb para control de montos
+**Creado:** 2024-12-21T23:02:57+00:00
+**Cerrado:** 2024-12-21T23:07:18+00:00
+
+**Labels:** enhancement
+
+# Agregar campo diferenciaWeb para control de montos
+
+## Descripción
+Se requiere agregar un nuevo campo `diferenciaWeb` de tipo `BigDecimal` para almacenar y controlar la diferencia entre el monto total de la orden web y el monto facturado.
+
+## Cambios realizados
+
+### Actualizaciones de dependencias
+- Actualización de Spring Boot de 3.4.0 a 3.4.1
+
+### Modelos modificados
+1. ReservaContext.kt
+   - Agregado nuevo campo `diferenciaWeb: BigDecimal` con valor por defecto ZERO
+   - Actualizado el Builder para incluir el nuevo campo
+
+### Servicios modificados
+1. MakeFacturaProgramaDiaService.java
+   - Refactorización de código para mejorar la legibilidad extrayendo la lógica de logging a métodos separados
+   - Agregado cálculo de diferencia entre monto web y facturado:
+     ```java
+     reservaContext.setDiferenciaWeb(orderNote.getOrderTotal().subtract(facturacionDto.getTotal()).setScale(2, RoundingMode.HALF_UP));
+     ```
+
+2. VouchersService.java
+   - Inicialización del campo `diferenciaWeb` en ZERO al crear nuevo ReservaContext
+
+## Impacto
+- Se podrá realizar un mejor seguimiento de las diferencias entre los montos web y facturados
+- Mejora en la mantenibilidad del código al refactorizar la lógica de logging
+
+## Tareas pendientes
+- [ ] Actualizar documentación
+- [ ] Ejecutar scripts de migración en base de datos
+- [ ] Realizar pruebas de integración
+
+---
+
+## #59: feat(replication): implement barcode replication system
+**Creado:** 2024-12-16T11:25:36+00:00
+**Cerrado:** 2024-12-16T11:27:55+00:00
+
+- Add ArticuloBarraClient for CRUD operations
+- Create ArticuloBarraClientBuilder for Feign client construction
+- Update ArticuloBarraController with new endpoints
+- Enhance ArticulosService with barcode replication logic
+- Add error handling and detailed logging
+- Update ArticuloBarraRepository with new methods
+
+This change enables automatic replication of barcodes between businesses, complementing the existing article replication system. It includes proper error handling, logging, and maintains data consistency across stores.
+
+BREAKING CHANGE: ArticuloBarraService now requires ArticuloBarraClient for replication
+
+---
+
+## #58: Implementación de Replicación de Códigos de Barras para Artículos
+**Creado:** 2024-12-16T11:11:06+00:00
+**Cerrado:** 2024-12-16T11:27:56+00:00
+
+**Labels:** enhancement, feature, replication, barcodes
+
+# Implementación de Replicación de Códigos de Barras para Artículos
+
+## Descripción
+Se ha implementado un nuevo sistema de replicación de códigos de barras para artículos entre diferentes negocios. Esta funcionalidad complementa la replicación existente de artículos, asegurando que los códigos de barras asociados también se sincronicen correctamente.
+
+## Cambios Principales
+
+### Nuevas Interfaces y Clientes
+- Creación de `ArticuloBarraClient` para manejar operaciones CRUD de códigos de barras
+- Implementación de `ArticuloBarraClientBuilder` para la construcción de clientes Feign
+
+### Mejoras en Controladores
+- Actualización de `ArticuloBarraController` con nuevos endpoints:
+  - GET `/articulo/{articuloId}` - Obtener todos los códigos de un artículo
+  - GET `/{codigobarras}` - Buscar código específico 
+  - DELETE `/{codigoBarras}` - Eliminar código
+  - POST `/` - Agregar nuevo código
+
+### Servicios y Lógica de Negocio
+- Expansión de `ArticuloBarraService` con nuevas operaciones
+- Mejora en `ArticulosService` para manejar la replicación de códigos de barras
+- Implementación de manejo de errores y logging detallado
+
+### Repositorio
+- Actualización de `ArticuloBarraRepository` con nuevos métodos:
+  - `findAllByArticuloId`
+  - `deleteByCodigoBarras`
+
+## Proceso de Replicación
+1. Obtiene negocios objetivo para replicación
+2. Replica el artículo si no existe
+3. Sincroniza códigos de barras:
+   - Elimina códigos obsoletos
+   - Agrega nuevos códigos
+   - Mantiene códigos existentes válidos
+
+## Manejo de Errores
+- Implementación de excepciones específicas
+- Logging detallado para debugging
+- Respuestas HTTP apropiadas para diferentes escenarios
+
+## Testing
+- [x] Verificar replicación exitosa de artículos
+- [x] Probar sincronización de códigos de barras
+- [x] Validar manejo de errores
+- [x] Comprobar logging
+
+## Documentación Adicional
+Se recomienda actualizar la documentación de API con los nuevos endpoints y sus respectivas respuestas.
+
+## Labels
+`enhancement` `feature` `replication` `barcodes`
+
+---
+
+## #57: feat(ProductoSkuService): priorizar día feriado en determinación de t…
+**Creado:** 2024-12-10T15:40:58+00:00
+**Cerrado:** 2024-12-10T15:41:15+00:00
+
+feat(ProductoSkuService): priorizar día feriado en determinación de tarifa
+
+- Modifica la lógica de findBySku para evaluar primero el día feriado
+- Mejora el logging para incluir todos los parámetros de entrada
+- Actualiza las pruebas unitarias correspondientes
+
+Issue: #56
+
+---
+
+## #56: Priorizar día feriado en la determinación de tarifa
+**Creado:** 2024-12-10T15:09:59+00:00
+**Cerrado:** 2024-12-10T15:41:16+00:00
+
+**Labels:** bug, enhancement
+
+# Priorizar día feriado en la determinación de tarifa
+
+## Descripción
+
+Actualmente, el método `findBySku` en `ProductoSkuService` determina la tarifa basándose en el primer día de la semana que coincide con un valor de 1. Sin embargo, queremos asegurarnos de que el día feriado siempre se considere, independientemente de qué día de la semana sea.
+
+## Requisitos
+
+1. Modificar la lógica en el método `findBySku` para que el día feriado tenga prioridad sobre los días de la semana.
+2. Asegurarse de que si `feriado` es 1, se utilice para la determinación de tarifa antes de considerar cualquier otro día de la semana.
+3. Actualizar las pruebas unitarias para reflejar este cambio en la lógica de negocio.
+
+## Pasos para reproducir
+
+1. Llamar al método `findBySku` con `feriado` establecido en 1 y cualquier otro día de la semana también en 1.
+2. Observar que actualmente se selecciona el primer día de la semana en lugar del día feriado.
+
+## Resultado esperado
+
+El método `findBySku` debe priorizar el día feriado para la determinación de tarifa, asegurando que siempre se considere si está presente.
+
+## Notas adicionales
+
+- Revisar la documentación para reflejar este cambio en la lógica de negocio.
+- Considerar el impacto en otras partes del sistema que puedan depender de esta lógica.
+
+---
+
+**Labels sugeridos:** `enhancement`, `business-logic`, `priority`
+
+---
+
+## #55: Agregado de la posibilidad de replicación automática de un artículo a…
+**Creado:** 2024-12-09T16:16:53+00:00
+**Cerrado:** 2024-12-09T16:17:31+00:00
+
+… otros negocios
+
+---
+
+## #54: Implementación de la replicación de artículos en otros negocios
+**Creado:** 2024-12-09T16:06:52+00:00
+**Cerrado:** 2024-12-09T16:17:32+00:00
+
+**Labels:** enhancement
+
+## Replicación de Artículos entre Negocios
+
+### Descripción
+Funcionalidad que permite replicar un artículo existente hacia múltiples negocios que tengan habilitada la configuración de copia de artículos.
+
+### Comportamiento
+El sistema:
+1. Busca todos los negocios que tienen habilitada la copia de artículos (`copyArticulo = 1`)
+2. Obtiene el artículo origen por su ID
+3. Para cada negocio destino:
+   - Verifica si el artículo ya existe
+   - Obtiene la configuración de parámetros del negocio destino
+   - Valida la existencia de las cuentas contables (ventas, compras, gastos)
+   - Crea una copia del artículo adaptada a la configuración del negocio destino
+
+### Endpoint 
+
+http GET /articulos/replicate/{articuloId}
+
+### Consideraciones Técnicas
+- La replicación respeta las cuentas contables del artículo original si existen en el negocio destino
+- Se utiliza el centro de stock configurado en los parámetros del negocio destino
+- Se mantiene el mismo ID de artículo para mantener la trazabilidad
+- La conexión se realiza a través de VPN usando la IP y puerto del backend de cada negocio
+
+### Validaciones
+- Existencia previa del artículo en el negocio destino
+- Existencia de las cuentas contables en el negocio destino
+- Conectividad con el backend de cada negocio
+
+### Logs
+Se registran logs detallados de:
+- Lista de negocios destino
+- Detalles del artículo origen
+- Parámetros del negocio destino
+- Resultado de la replicación
+
+### Labels sugeridos
+- `feature`
+- `backend`
+- `sync`
+- `replication`
+
+---
+
+## #53: Seba develop
+**Creado:** 2024-12-06T16:45:59+00:00
+**Cerrado:** 2024-12-09T16:42:12+00:00
+
+Sin descripción
+
+---
+
+## #52: Upgrading versions
+**Creado:** 2024-12-05T21:31:20+00:00
+**Cerrado:** 2024-12-05T21:31:27+00:00
+
+Sin descripción
+
+---
+
+## #51: Upgrading versions
+**Creado:** 2024-12-02T15:13:53+00:00
+**Cerrado:** 2024-12-02T15:14:00+00:00
+
+Sin descripción
+
+---
+
+## #50: Me olvidé una /
+**Creado:** 2024-11-24T11:29:48+00:00
+**Cerrado:** 2024-11-24T11:29:54+00:00
+
+Sin descripción
+
+---
+
+## #49: Agregado de endpoint para tener el resumen de todos los asientos de u…
+**Creado:** 2024-11-24T11:21:41+00:00
+**Cerrado:** 2024-11-24T11:21:48+00:00
+
+…n día
+
+---
+
+## #48: Agregado de chequeo de producto nulo para la cantidad de paxs
+**Creado:** 2024-11-21T06:56:32+00:00
+**Cerrado:** 2024-11-21T06:56:38+00:00
+
+Sin descripción
+
+---
+
+## #47: Agregado de traslado de bebe
+**Creado:** 2024-11-18T21:06:04+00:00
+**Cerrado:** 2024-11-18T21:06:10+00:00
+
+Sin descripción
+
+---
+
+## #46: Cambio de orderStatus de venta web
+**Creado:** 2024-11-14T14:22:34+00:00
+**Cerrado:** 2024-11-14T14:22:41+00:00
+
+Sin descripción
+
+---
+
+## #45: Corrige cálculo del precio de articuloMovimiento para tomar el precio…
+**Creado:** 2024-11-03T20:58:45+00:00
+**Cerrado:** 2024-11-03T20:58:52+00:00
+
+… de acuerdo a la fecha
+
+---
+
+## #44: Recálculo de la cantidad de paxs por artículo para productos de vario…
+**Creado:** 2024-11-03T19:48:00+00:00
+**Cerrado:** 2024-11-03T19:48:08+00:00
+
+…s artículos
+
+---
+
+## #43: Ajuste de decimales para el calculo de los valores enviados a facturar
+**Creado:** 2024-11-03T15:59:22+00:00
+**Cerrado:** 2024-11-03T15:59:32+00:00
+
+Sin descripción
+
+---
+
+## #42: Agregado de facturación de parque con traslado
+**Creado:** 2024-11-03T01:05:27+00:00
+**Cerrado:** 2024-11-03T01:05:35+00:00
+
+Sin descripción
+
+---
+
+## #41: Agregado de facturacion de terma spa full day sin traslado
+**Creado:** 2024-11-02T19:38:27+00:00
+**Cerrado:** 2024-11-02T19:38:34+00:00
+
+Sin descripción
+
+---
+
+## #40: Agregado de la posibilidad de facturar tarde de spa
+**Creado:** 2024-11-02T18:53:23+00:00
+**Cerrado:** 2024-11-02T18:53:31+00:00
+
+Sin descripción
+
+---
+
+## #39: Refactorizacion de la facturacion automatica y arreglo de la generaci…
+**Creado:** 2024-11-02T10:17:50+00:00
+**Cerrado:** 2024-11-02T10:17:57+00:00
+
+…on de reservaarticulos
+
+---
+
+## #38: Agregado de importación de ajuste de stock
+**Creado:** 2024-10-22T16:45:30+00:00
+**Cerrado:** 2024-10-22T16:45:36+00:00
+
+Sin descripción
+
+---
+
+## #37: Set Precio Added
+**Creado:** 2024-10-14T22:29:43+00:00
+**Cerrado:** 2024-10-14T22:29:49+00:00
+
+Sin descripción
+
+---
+
+## #36: Time Transfer Fixed
+**Creado:** 2024-10-14T16:23:47+00:00
+**Cerrado:** 2024-10-14T16:23:54+00:00
+
+Sin descripción
+
+---
+
+## #35: Cambiado el cálculo del precio del artículo para calcularlo de acuerd…
+**Creado:** 2024-10-14T10:13:02+00:00
+**Cerrado:** 2024-10-14T10:13:09+00:00
+
+…o a la fecha
+
+---
+
+## #34: New Programa Dia Service
+**Creado:** 2024-10-13T22:21:59+00:00
+**Cerrado:** 2024-10-13T22:22:07+00:00
+
+Sin descripción
+
+---
+
+## #33: Sorting Proveedor Movimiento
+**Creado:** 2024-10-11T18:58:25+00:00
+**Cerrado:** 2024-10-11T18:58:31+00:00
+
+Sin descripción
+
+---
+
+## #32: Proveedores Services Started
+**Creado:** 2024-10-09T19:26:51+00:00
+**Cerrado:** 2024-10-09T19:27:00+00:00
+
+Sin descripción
+
+---
+
+## #31: Adding Stock Service
+**Creado:** 2024-10-07T11:01:50+00:00
+**Cerrado:** 2024-10-07T11:01:58+00:00
+
+Sin descripción
+
+---
+
+## #30: Carga Inventario Added
+**Creado:** 2024-10-01T18:42:10+00:00
+**Cerrado:** 2024-10-01T18:42:16+00:00
+
+Sin descripción
+
+---
+
+## #29: Inventario Turno Added
+**Creado:** 2024-09-29T21:42:39+00:00
+**Cerrado:** 2024-09-29T21:42:47+00:00
+
+Sin descripción
+
+---
+
+## #28: Upgrading versiones
+**Creado:** 2024-09-22T10:50:15+00:00
+**Cerrado:** 2024-09-22T10:50:22+00:00
+
+Sin descripción
+
+---
+
+## #27: Port changed
+**Creado:** 2024-09-11T22:57:25+00:00
+**Cerrado:** 2024-09-11T22:57:30+00:00
+
+Sin descripción
+
+---
+
+## #26: Thining Dockerfile
+**Creado:** 2024-09-08T17:03:56+00:00
+**Cerrado:** 2024-09-08T17:04:04+00:00
+
+Sin descripción
+
+---
+
+## #25: Restaurando Facturación Automática
+**Creado:** 2024-09-01T13:58:44+00:00
+**Cerrado:** 2024-09-01T13:58:52+00:00
+
+Sin descripción
+
+---
+
+## #24: Upgrade versions and change pyafipws to eureka
+**Creado:** 2024-09-01T00:15:57+00:00
+**Cerrado:** 2024-09-01T00:16:09+00:00
+
+Sin descripción
+
+---
+
+## #23: Upgrade versions and delete temporally schedules
+**Creado:** 2024-08-29T19:14:22+00:00
+**Cerrado:** 2024-08-29T19:14:29+00:00
+
+Sin descripción
+
+---
+
+## #22: Default email fixed
+**Creado:** 2024-08-21T20:56:38+00:00
+**Cerrado:** 2024-08-21T20:56:46+00:00
+
+Sin descripción
+
+---
+
+## #21: VoucherProducto entity fixed
+**Creado:** 2024-08-21T12:34:49+00:00
+**Cerrado:** 2024-08-21T12:34:57+00:00
+
+Sin descripción
+
+---
+
+## #20: Usuario entity fixed
+**Creado:** 2024-08-21T12:25:18+00:00
+**Cerrado:** 2024-08-21T12:25:27+00:00
+
+Sin descripción
+
+---
+
+## #19: Proveedor entity fixed
+**Creado:** 2024-08-21T12:17:52+00:00
+**Cerrado:** 2024-08-21T12:17:59+00:00
+
+Sin descripción
+
+---
+
+## #18: Completing negocio JSON
+**Creado:** 2024-08-21T00:02:44+00:00
+**Cerrado:** 2024-08-21T00:02:51+00:00
+
+Sin descripción
+
+---
+
+## #17: Adding Retrocompatibility
+**Creado:** 2024-08-20T20:50:41+00:00
+**Cerrado:** 2024-08-20T20:50:48+00:00
+
+Sin descripción
+
+---
+
+## #16: Urls API changed
+**Creado:** 2024-08-19T13:48:44+00:00
+**Cerrado:** 2024-08-19T13:48:55+00:00
+
+Sin descripción
+
+---
+
+## #15: Github Actions improved
+**Creado:** 2024-08-13T09:17:32+00:00
+**Cerrado:** 2024-08-13T09:17:40+00:00
+
+Sin descripción
+
+---
+
+## #14: 2024 07 09 connecting report service
+**Creado:** 2024-07-09T11:31:46+00:00
+**Cerrado:** 2024-07-09T11:31:56+00:00
+
+Sin descripción
+
+---
+
+## #13: Upgrade versions
+**Creado:** 2024-07-05T12:55:07+00:00
+**Cerrado:** 2024-07-05T12:55:15+00:00
+
+Sin descripción
+
+---
+
+## #12: Reconstruccion de asiento contable de ventas
+**Creado:** 2024-06-03T19:50:12+00:00
+**Cerrado:** 2024-06-03T19:50:22+00:00
+
+Sin descripción
+
+---
+
+## #11: Order note client applied
+**Creado:** 2024-05-08T19:00:33+00:00
+**Cerrado:** 2024-05-08T19:00:49+00:00
+
+Sin descripción
+
+---
+
+## #10: Local Volume Changed
+**Creado:** 2024-04-28T14:37:42+00:00
+**Cerrado:** 2024-04-28T14:37:48+00:00
+
+Sin descripción
+
+---
+
+## #9: Eureka port added
+**Creado:** 2024-04-21T23:19:07+00:00
+**Cerrado:** 2024-04-21T23:19:13+00:00
+
+Sin descripción
+
+---
+
+## #8: First deploy
+**Creado:** 2024-04-21T19:22:38+00:00
+**Cerrado:** 2024-04-21T19:22:48+00:00
+
+Sin descripción
+
+---
+
+## #7: Varios cambios
+**Creado:** 2024-03-31T10:21:33+00:00
+**Cerrado:** 2024-03-31T10:21:49+00:00
+
+Sin descripción
+
+---
+
+## #6: Agregado de reintento de facturación pendiente
+**Creado:** 2024-01-30T20:41:23+00:00
+**Cerrado:** 2024-01-30T20:42:45+00:00
+
+Sin descripción
+
+---
+
+## #5: Cambiada la forma de calcula totales de contabilidad entre fechas, fa…
+**Creado:** 2023-12-25T14:37:29+00:00
+**Cerrado:** 2023-12-25T14:40:04+00:00
+
+…lta apertura
+
+---
+
+## #4: Create maven.yml
+**Creado:** 2022-12-26T09:10:56+00:00
+**Cerrado:** 2022-12-26T09:11:05+00:00
+
+Sin descripción
+
+---
+
+## #3: Acamus
+**Creado:** 2022-09-14T23:34:03+00:00
+**Cerrado:** 2022-09-14T23:36:30+00:00
+
+Sin descripción
+
+---
+
+## #2: Acamus
+**Creado:** 2022-08-27T11:05:21+00:00
+**Cerrado:** 2022-08-27T11:05:44+00:00
+
+Las observaciones están enfocadas en el negocio que se está viendo, muchas tablas existen para otros fines en otros negocios.
+
+---
+
+## #1: Acamus
+**Creado:** 2022-08-21T08:55:36+00:00
+**Cerrado:** 2022-08-21T08:56:03+00:00
+
+Sin descripción
+
+---
+
