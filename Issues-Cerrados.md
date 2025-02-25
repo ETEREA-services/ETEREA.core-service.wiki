@@ -1,5 +1,99 @@
 # Issues Cerrados - Servicio Core
 
+## #76: docs(readme): actualizar documentación y enlaces de API
+**Creado:** 2025-02-25T15:46:44+00:00
+**Cerrado:** 2025-02-25T15:47:15+00:00
+
+**Milestone:** Documentación
+
+**Labels:** documentation
+
+- Actualizar enlaces de documentación API:
+  - Swagger UI: /swagger-ui/index.html
+  - OpenAPI JSON: /v3/api-docs
+  - OpenAPI YAML: /v3/api-docs.yaml
+
+- Agregar sección de documentación adicional:
+  - Enlace a documentación en GitHub Pages
+  - Enlace a Wiki del proyecto
+
+- Incluir sección de características:
+  - Proyecto mixto Java/Kotlin
+  - Documentación API con OpenAPI 3.0
+  - Soporte para transacciones distribuidas
+  - Integración con Eureka Service Discovery
+
+- Agregar notas importantes:
+  - Estructura del proyecto Java/Kotlin
+  - Ubicación de entidades JPA
+  - Detalles de servicios y controladores
+  - Requisitos de Eureka
+  - Generación automática de documentación
+
+Closes #75
+
+---
+
+## #75: Mejorar documentación del README y actualizar enlaces de API
+**Creado:** 2025-02-25T15:44:56+00:00
+**Cerrado:** 2025-02-25T15:47:18+00:00
+
+**Milestone:** Documentación
+
+**Labels:** documentation
+
+# Mejorar documentación del README y actualizar enlaces de API
+
+## Descripción
+Se necesita actualizar y mejorar la documentación del README.md para reflejar con mayor precisión las características del proyecto, sus tecnologías y la forma de acceder a la documentación de la API.
+
+## Objetivos
+1. Actualizar enlaces de documentación API
+2. Agregar secciones de documentación adicional
+3. Incluir características principales del proyecto
+4. Documentar notas importantes de arquitectura
+
+## Tareas
+
+### Actualización de Enlaces API
+- Actualizar URL de Swagger UI a `/swagger-ui/index.html`
+- Agregar enlace a OpenAPI JSON
+- Agregar enlace a OpenAPI YAML
+- Verificar que todos los enlaces funcionen correctamente
+
+### Documentación Adicional
+- Agregar enlace a documentación en GitHub Pages
+- Incluir enlace a Wiki del proyecto
+- Asegurar que los enlaces sean correctos
+- Mantener formato consistente
+
+### Características del Proyecto
+- Documentar naturaleza mixta Java/Kotlin
+- Mencionar integración con OpenAPI 3.0
+- Incluir soporte para transacciones distribuidas
+- Documentar integración con Eureka
+
+### Notas de Arquitectura
+- Explicar uso de Java/Kotlin
+- Documentar estructura de entidades JPA
+- Clarificar ubicación de servicios/controladores
+- Mencionar requisitos de Eureka
+- Explicar generación automática de documentación
+
+## Criterios de Aceptación
+1. README actualizado y formateado correctamente
+2. Enlaces funcionando y accesibles
+3. Documentación clara y precisa
+4. Información técnica actualizada
+5. Formato markdown consistente
+
+## Etiquetas
+- documentation
+- enhancement
+- readme
+
+---
+
 ## #74: feat(transferencias): implementar regeneración de transferencias entr…
 **Creado:** 2025-02-25T14:46:54+00:00
 **Cerrado:** 2025-02-25T14:47:27+00:00
