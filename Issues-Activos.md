@@ -3,6 +3,8 @@
 ## #79: Implementación de Control de Comprobantes Faltantes
 **Creado:** 2025-03-15T17:19:25+00:00
 
+**Labels:** enhancement, feature
+
 # Implementación de Control de Comprobantes Faltantes
 
 ## Descripción

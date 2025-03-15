@@ -28,3 +28,10 @@
 
 ---
 
+## Módulo Ventas
+**Estado:** open
+
+**Descripción:** Sin descripción
+
+---
+
