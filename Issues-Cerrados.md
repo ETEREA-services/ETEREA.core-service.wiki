@@ -1,5 +1,93 @@
 # Issues Cerrados - Servicio Core
 
+## #84: refactor(facturacion): reorganizar proceso de facturación y actualiza…
+**Creado:** 2025-03-24T15:46:17+00:00
+**Cerrado:** 2025-03-24T15:47:31+00:00
+
+**Milestone:** Módulo Ventas
+
+**Labels:** enhancement
+
+…r dependencias
+
+* feat: crear FacturacionController y DatoUnaFacturaDto
+* feat: implementar FacturacionService y ContabilidadService
+* refactor: simplificar MakeFacturaProgramaDiaService
+* chore: actualizar dependencias del proyecto
+  - spring-boot 3.4.4
+  - kotlin 2.1.20
+  - spring-cloud 2024.0.1
+  - springdoc-openapi 2.8.6
+* chore: eliminar VentaDto obsoleto
+* chore: actualizar configuración CORS
+
+La refactorización mejora la organización del código separando las responsabilidades en servicios específicos para facturación y contabilidad. Se elimina código duplicado y se mejora el manejo de nulos y logging.
+
+Closes #83
+
+---
+
+## #83: Refactorización del proceso de facturación y actualización de dependencias
+**Creado:** 2025-03-24T15:43:07+00:00
+**Cerrado:** 2025-03-24T15:47:33+00:00
+
+**Milestone:** Módulo Ventas
+
+**Labels:** enhancement
+
+## Descripción
+Se requiere realizar una refactorización del proceso de facturación para mejorar la organización del código y actualizar las dependencias del proyecto.
+
+## Cambios Requeridos
+
+### 1. Actualización de Dependencias
+- Actualizar Spring Boot a versión 3.4.4
+- Actualizar Kotlin a versión 2.1.20
+- Actualizar Spring Cloud a versión 2024.0.1
+- Actualizar SpringDoc OpenAPI a versión 2.8.6
+- Eliminar versión explícita de Caffeine (usar la versión del parent)
+
+### 2. Refactorización del Proceso de Facturación
+- Crear nuevo controlador `FacturacionController` para manejar operaciones de facturación
+- Crear nuevo DTO `DatoUnaFacturaDto` para transferencia de datos
+- Eliminar `VentaDto` obsoleto
+- Crear nuevos servicios:
+  - `FacturacionService`: Maneja la lógica principal de facturación
+  - `ContabilidadService`: Maneja la lógica contable
+
+### 3. Mejoras en el Código
+- Refactorizar `MakeFacturaProgramaDiaService`:
+  - Eliminar código duplicado
+  - Mejorar manejo de nulos
+  - Agregar logging mejorado
+  - Separar responsabilidades en servicios específicos
+
+### 4. Configuración CORS
+- Actualizar configuración CORS en `WebConfig.java`
+- Eliminar origen redundante `http://core-service:8652`
+
+## Impacto
+- No hay cambios en la base de datos
+- No hay cambios en la API pública
+- Mejora en la organización del código y separación de responsabilidades
+
+## Pruebas Requeridas
+1. Verificar que todas las dependencias actualizadas funcionen correctamente
+2. Probar el proceso de facturación completo
+3. Verificar que los logs muestren la información correcta
+4. Validar que la configuración CORS siga funcionando como se espera
+
+## Documentación
+- Actualizar la documentación de la API si es necesario
+- Documentar los nuevos servicios y sus responsabilidades
+
+## Consideraciones Técnicas
+- Mantener la compatibilidad con el sistema existente
+- Asegurar que los logs sean útiles para debugging
+- Mantener las transacciones atómicas
+
+---
+
 ## #82: fix(cors): ajustar configuración CORS para permitir acceso desde core…
 **Creado:** 2025-03-22T19:15:54+00:00
 **Cerrado:** 2025-03-22T19:16:52+00:00
