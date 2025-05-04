@@ -1,5 +1,83 @@
 # Issues Cerrados - Servicio Core
 
+## #90: feat(comprobantes): optimizar control de comprobantes faltantes y act…
+**Creado:** 2025-05-04T11:14:01+00:00
+**Cerrado:** 2025-05-04T11:14:34+00:00
+
+**Milestone:** Módulo Ventas
+
+**Labels:** bug, documentation, enhancement, feature
+
+…ualizar dependencias
+
+- Optimizado proceso de búsqueda usando Set para O(1)
+
+- Refactorizado ConsolidadoService para mejor legibilidad
+
+- Agregada relación comprobanteAfip en Comprobante
+
+- Mejorado logging en ConsolidadoController
+
+- Actualizado Spring Boot a 3.4.5
+
+- Actualizado MySQL Connector a 9.3.0
+
+- Actualizado ModelMapper a 3.2.3
+
+- Eliminados métodos de logging redundantes
+
+- Eliminada lógica antigua de agrupación
+
+Closes #89
+
+---
+
+## #89: Optimización del control de comprobantes faltantes y actualización de dependencias
+**Creado:** 2025-05-04T11:11:51+00:00
+**Cerrado:** 2025-05-04T11:14:36+00:00
+
+**Milestone:** Módulo Ventas
+
+**Labels:** bug, enhancement
+
+# Optimización del control de comprobantes faltantes y actualización de dependencias
+
+## Descripción
+Se han realizado mejoras significativas en el sistema de control de comprobantes faltantes y se han actualizado varias dependencias del proyecto.
+
+## Cambios Realizados
+
+### Optimizaciones
+- Refactorizado el proceso de búsqueda de comprobantes faltantes usando Set para búsquedas O(1)
+- Mejorada la legibilidad y mantenibilidad del código en `ConsolidadoService`
+- Agregada relación `comprobanteAfip` en la entidad `Comprobante`
+- Implementado logging mejorado en `ConsolidadoController`
+
+### Actualizaciones de Dependencias
+- Spring Boot actualizado a 3.4.5
+- MySQL Connector actualizado a 9.3.0
+- ModelMapper actualizado a 3.2.3
+
+### Limpieza de Código
+- Eliminados métodos de logging redundantes en `ConsolidadoService`
+- Eliminada lógica antigua de agrupación por letra y punto de venta
+
+## Impacto
+- Mejora en el rendimiento del sistema de control de comprobantes faltantes
+- Mayor estabilidad con las últimas versiones de las dependencias
+- Código más limpio y mantenible
+
+## Pruebas Realizadas
+- Verificación del proceso de búsqueda de comprobantes faltantes
+- Validación de la nueva relación con `comprobanteAfip`
+- Comprobación del funcionamiento con las nuevas versiones de dependencias
+
+## Notas Adicionales
+- Se recomienda realizar pruebas exhaustivas en el entorno de staging antes de desplegar a producción
+- Verificar la compatibilidad con otros servicios que interactúen con el sistema de comprobantes
+
+---
+
 ## #88: docs: actualización de documentación y mejoras en el servicio core - …
 **Creado:** 2025-05-01T10:19:29+00:00
 **Cerrado:** 2025-05-01T10:20:05+00:00
