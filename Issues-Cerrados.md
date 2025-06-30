@@ -1,5 +1,88 @@
 # Issues Cerrados - Servicio Core
 
+## #94: feat(snapshot): implementar módulo y actualizar dependencias
+**Creado:** 2025-06-30T17:31:26+00:00
+**Cerrado:** 2025-06-30T17:32:11+00:00
+
+**Milestone:** Módulo Ventas
+
+**Labels:** documentation, feature, dependencies
+
+## Descripción
+Este Pull Request implementa el nuevo módulo de Snapshot y actualiza las dependencias del proyecto, resolviendo la issue #93.
+
+## Cambios Realizados
+- Implementación del nuevo módulo de Snapshot (controlador, modelo, DTO, repositorio, servicio).
+- Integración del `SnapshotService` en `FacturacionElectronicaService` y `FacturacionService` para capturar estados de transacciones.
+- Actualización de dependencias principales en `pom.xml`:
+    - Spring Boot: 3.4.5 -> 3.5.3
+    - Kotlin: 2.1.20 -> 2.1.21
+    - Spring Cloud: 2024.0.1 -> 2025.0.0
+    - OpenPDF: 2.0.3 -> 2.2.3
+    - SpringDoc OpenAPI: 2.8.8 -> 2.8.9
+    - ModelMapper: 3.2.3 -> 3.2.4
+    - MySQL Connector: 9.2.0 -> 9.3.0
+- Adición de la dependencia `feign-hc5`.
+- Actualización de `CHANGELOG.md` y `README.md` para reflejar los cambios y la nueva versión `0.1.0`.
+- Refactorización menor en `VouchersService` para el manejo de `voucher.getNumeroVoucher()`.
+
+## Impacto Potencial
+- Los cambios en las dependencias pueden requerir una reconstrucción del proyecto.
+- La integración del módulo Snapshot introduce nuevas tablas en la base de datos.
+
+## Verificación
+1.  `git checkout 93-feat-implement-snapshot-module-and-update-dependencies`
+2.  `mvn clean install`
+3.  `mvn spring-boot:run`
+4.  Verificar que la aplicación inicie correctamente.
+5.  Realizar operaciones de facturación para observar la creación de snapshots en los logs o en la base de datos (si se configura persistencia).
+6.  Verificar que `CHANGELOG.md` y `README.md` reflejen los cambios de versión y las nuevas características.
+
+## Notas Adicionales
+Este PR agrupa la implementación de una nueva funcionalidad (módulo Snapshot), actualizaciones de dependencias y cambios de documentación.
+
+
+---
+
+## #93: feat: Implement Snapshot Module and Update Dependencies
+**Creado:** 2025-06-30T17:24:56+00:00
+**Cerrado:** 2025-06-30T17:32:12+00:00
+
+**Milestone:** Módulo Ventas
+
+**Labels:** documentation, feature, dependencies
+
+This issue tracks the implementation of the new Snapshot module and related dependency updates.
+
+**Changes include:**
+
+*   **Version Update:** Project version bumped to `0.1.0` in `pom.xml`.
+*   **Dependency Updates:**
+    *   Spring Boot updated to `3.5.3`.
+    *   Kotlin updated to `2.1.21`.
+    *   Spring Cloud updated to `2025.0.0`.
+    *   OpenPDF updated to `2.2.3`.
+    *   SpringDoc OpenAPI updated to `2.8.9`.
+    *   ModelMapper updated to `3.2.4`.
+    *   MySQL Connector updated to `9.3.0`.
+    *   Added `feign-hc5` dependency.
+*   **New Snapshot Module:**
+    *   New controller: `src/main/java/eterea/core/service/controller/SnapshotController.java`
+    *   New model: `src/main/java/eterea/core/service/model/Snapshot.java`
+    *   New DTO: `src/main/java/eterea/core/service/model/dto/snapshot/ProgramaDiaSnapshot.java`
+    *   New repository: `src/main/java/eterea/core/service/repository/SnapshotRepository.java`
+    *   New service: `src/main/java/eterea/core/service/service/SnapshotService.java`
+*   **Service Modifications:**
+    *   `src/main/java/eterea/core/service/service/extern/FacturacionElectronicaService.java`: Integrated `SnapshotService` for logging and snapshot creation.
+    *   `src/main/java/eterea/core/service/service/facade/FacturacionService.java`: Integrated `SnapshotService` for logging and snapshot creation within transaction.
+    *   `src/main/java/eterea/core/service/service/facade/VouchersService.java`: Minor change to `Objects.requireNonNull` for `voucher.getNumeroVoucher()`.
+*   **Documentation Updates:**
+    *   `CHANGELOG.md`: Updated to reflect version `0.1.0` and details of the new features and dependency changes.
+    *   `README.md`: Updated with new version badge, dependency versions, and mention of "Gestión de Posiciones IVA" and "Snapshot Module".
+
+
+---
+
 ## #92: feat(iva): implementar módulo de posición IVA y mejorar sistema de fa…
 **Creado:** 2025-05-19T10:13:35+00:00
 **Cerrado:** 2025-05-19T10:14:12+00:00
