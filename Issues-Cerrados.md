@@ -1,5 +1,102 @@
 # Issues Cerrados - Servicio Core
 
+## #96: feat(snapshot): implementar módulo de snapshot y actualizar dependencias
+**Creado:** 2025-07-01T21:43:06+00:00
+**Cerrado:** 2025-07-01T21:43:44+00:00
+
+**Milestone:** Módulo Ventas
+
+**Labels:** documentation, feature, dependencies
+
+## Descripción
+Este PR introduce el nuevo módulo de **Snapshot** y **Track** para mejorar la trazabilidad de las transacciones en el sistema. Además, se actualizan varias dependencias clave del proyecto para mantenerlo al día con las últimas versiones.
+
+Este PR resuelve la issue #95.
+
+## Cambios Realizados
+- [x] **Implementación del Módulo de Snapshot y Track:**
+  - Se han añadido las entidades `Snapshot` y `Track` con sus respectivos repositorios y servicios.
+  - Se ha integrado el `trackUuid` en los modelos de datos principales para vincular las transacciones con los registros de seguimiento.
+- [x] **Actualización de Dependencias:**
+  - Se han actualizado las siguientes dependencias en `pom.xml`:
+    - Spring Boot: `3.4.5` -> `3.5.3`
+    - Spring Cloud: `2024.0.1` -> `2025.0.0`
+    - Kotlin: `2.1.20` -> `2.1.21`
+    - OpenPDF: `2.0.3` -> `2.2.3`
+    - SpringDoc OpenAPI: `2.8.8` -> `2.8.9`
+    - ModelMapper: `3.2.3` -> `3.2.4`
+- [x] **Actualización de Documentación:**
+  - Se ha actualizado el `CHANGELOG.md` para reflejar la nueva versión `0.2.0`.
+  - Se ha actualizado el `README.md` con la nueva versión y la descripción del módulo de `Snapshot`.
+
+## Impacto Potencial
+- [ ] Los cambios en las dependencias pueden requerir una revisión de la compatibilidad en entornos de producción.
+- [ ] No se requieren cambios en variables de entorno ni migraciones de base de datos.
+
+## Verificación
+Para probar los cambios localmente:
+1.  `git checkout 95-featsnapshot-implementación-del-módulo-snapshot-y-actualización-de-dependencias`
+2.  `mvn clean install`
+3.  `mvn spring-boot:run`
+4.  Verificar que la aplicación se inicie correctamente y que las nuevas tablas `snapshot` y `track` se creen en la base de datos.
+
+## Notas Adicionales
+Este PR combina varios tipos de cambios (feature, deps, docs). Para un futuro, se podría considerar separar estos cambios en PRs más pequeños y atómicos.
+
+
+---
+
+## #95: feat(snapshot): Implementación del módulo Snapshot y actualización de dependencias
+**Creado:** 2025-07-01T21:38:37+00:00
+**Cerrado:** 2025-07-01T21:43:45+00:00
+
+**Milestone:** Módulo Ventas
+
+**Labels:** documentation, feature, dependencies
+
+## Descripción
+
+Se ha implementado el nuevo módulo de **Snapshot** para registrar estados de transacciones y se han actualizado varias dependencias del proyecto. Esta issue resume los cambios realizados.
+
+## Cambios Principales
+
+- **Nueva Funcionalidad (feature):**
+  - Se ha añadido el módulo de `Snapshot` que incluye:
+    - Nuevas entidades: `Snapshot` y `Track`.
+    - Nuevos repositorios: `SnapshotRepository` y `TrackRepository`.
+    - Nuevos servicios: `SnapshotService` y `TrackService`.
+  - Se ha integrado el campo `trackUuid` en los siguientes modelos para el seguimiento de transacciones:
+    - `ArticuloMovimiento`
+    - `ClienteMovimiento`
+    - `CuentaMovimiento`
+    - `RegistroCae`
+    - `Reserva`
+    - `ReservaArticulo`
+    - `ValorMovimiento`
+    - `Voucher`
+    - `VoucherProducto`
+
+- **Actualización de Dependencias (dependencies):**
+  - Se han actualizado las siguientes dependencias en `pom.xml`:
+    - Spring Boot: `3.4.5` -> `3.5.3`
+    - Spring Cloud: `2024.0.1` -> `2025.0.0`
+    - Kotlin: `2.1.20` -> `2.1.21`
+    - OpenPDF: `2.0.3` -> `2.2.3`
+    - SpringDoc OpenAPI: `2.8.8` -> `2.8.9`
+    - ModelMapper: `3.2.3` -> `3.2.4`
+
+- **Documentación (documentation):**
+  - Se ha actualizado el `CHANGELOG.md` con los detalles de la nueva versión `0.2.0`.
+  - Se ha actualizado el `README.md` para reflejar la nueva versión y el módulo de `Snapshot`.
+
+## Commits Relevantes
+
+- `3f0ed58`: feat(snapshot): implementar módulo y actualizar dependencias
+- `19e6603`: Merge pull request #94 from ETEREA-services/93-feat-implement-snapshot-module-and-update-dependencies
+
+
+---
+
 ## #94: feat(snapshot): implementar módulo y actualizar dependencias
 **Creado:** 2025-06-30T17:31:26+00:00
 **Cerrado:** 2025-06-30T17:32:11+00:00
