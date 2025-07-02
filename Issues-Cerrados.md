@@ -1,5 +1,77 @@
 # Issues Cerrados - Servicio Core
 
+## #98: chore(release): prepare for version 0.3.0
+**Creado:** 2025-07-02T22:40:53+00:00
+**Cerrado:** 2025-07-02T22:41:28+00:00
+
+**Milestone:** Módulo Ventas
+
+**Labels:** documentation, feature, dependencies, refactor
+
+## Descripción
+Este Pull Request prepara el proyecto para la versión `0.3.0` actualizando la versión del proyecto, las dependencias y la documentación.
+
+## Cambios Realizados
+- Actualización de la versión del proyecto a `0.3.0` en `pom.xml`, `README.md` y `CHANGELOG.md`.
+- Actualización de la versión de Java a `24` y Kotlin a `2.2.0`.
+- Actualización de los `Dockerfiles` y las configuraciones de CI/CD para reflejar la nueva versión de Java.
+- Refactorización de los módulos de `snapshot` y `tracking`, incluyendo el renombramiento de `SnapshotController` a `TrackController` y el ajuste de las firmas de los métodos de servicio.
+- Eliminación de las anotaciones `@Transactional` de `ContabilidadService` y `FacturacionService`.
+
+## Impacto Potencial
+- Los cambios en las versiones de Java y Kotlin pueden requerir una reconstrucción completa del proyecto.
+- La refactorización de los módulos de `snapshot` y `tracking` puede afectar la compatibilidad con versiones anteriores si hay integraciones externas directas con estos módulos.
+
+## Verificación
+1.  `git checkout 97-release-030-changes-and-updates`
+2.  `mvn clean install`
+3.  `mvn spring-boot:run`
+4.  Verificar que la aplicación se inicia correctamente y que las nuevas versiones de Java y Kotlin están en uso.
+5.  Verificar que el `README.md` y `CHANGELOG.md` reflejan la versión `0.3.0`.
+
+## Notas Adicionales
+Este PR está vinculado a la issue #97.
+
+
+---
+
+## #97: Release 0.3.0 Changes and Updates
+**Creado:** 2025-07-02T22:37:00+00:00
+**Cerrado:** 2025-07-02T22:41:29+00:00
+
+**Milestone:** Módulo Ventas
+
+**Labels:** documentation, feature, dependencies, refactor
+
+This issue tracks the changes introduced in release 0.3.0.
+
+**Key Changes:**
+
+*   **Version Update:**
+    *   `pom.xml`: Project version updated from `0.2.0` to `0.3.0`.
+    *   `README.md`: Version badge updated to `0.3.0`.
+*   **Documentation Updates:**
+    *   `CHANGELOG.md`: New entries for version `0.3.0` added, detailing new features, fixes, refactors, and documentation updates.
+    *   `README.md`: Description and features list updated to include "Implementación de HATEOAS" and "Sistema de replicación de códigos de barras".
+*   **Dependency and Environment Updates:**
+    *   `pom.xml`: Java version updated from `21` to `24`, Kotlin version from `2.1.21` to `2.2.0`.
+    *   `Dockerfile` and `Dockerfile.local`: Base images updated to `eclipse-temurin:24-jre-alpine`. `Dockerfile.local` also updates Maven version to `3.9.9`.
+    *   `.github/workflows/maven.yml`: Java version for CI/CD updated to `24`.
+*   **Tracking/Snapshot Module Refactoring:**
+    *   `src/main/java/eterea/core/service/controller/SnapshotController.java` has been deleted.
+    *   `src/main/java/eterea/core/service/controller/TrackController.java` has been added, suggesting a refactoring or renaming of the snapshot/tracking functionality.
+    *   Multiple service and controller files (`MakeFacturaController.java`, `MakeFacturaProgramaDiaController.java`, `VouchersController.java`, `FacturacionElectronicaService.java`, `ContabilidadService.java`, `FacturacionService.java`, `MakeFacturaProgramaDiaService.java`, `VouchersService.java`) have been modified to integrate `Track` objects and adjust method signatures related to `Snapshot` and `Track` handling.
+    *   Some `@Transactional` annotations were removed from service methods.
+
+**Relevant Commits:**
+
+*   `0db3dbdc622b42853ef66bbed319bd6650c06802` - Merge pull request #96 from ETEREA-services/95-featsnapshot-implementación-del-módulo-snapshot-y-actualización-de-dependencias
+*   `e7ad3e4d00b655ffad866dad6e1f83ead12595ee` - feat(snapshot): implementar módulo de snapshot y actualizar dependencias
+*   `19e6603cd423ea81e6d554743e2ddb817e9b6656` - Merge pull request #94 from ETEREA-services/93-feat-implement-snapshot-module-and-update-dependencies
+
+
+---
+
 ## #96: feat(snapshot): implementar módulo de snapshot y actualizar dependencias
 **Creado:** 2025-07-01T21:43:06+00:00
 **Cerrado:** 2025-07-01T21:43:44+00:00
