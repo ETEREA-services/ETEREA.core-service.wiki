@@ -1,19 +1,15 @@
-# Eterea Core Service
+# 📋 Wiki del Proyecto Eterea Core Service
 
-Bienvenido a la Wiki del Servicio Core de Eterea.
+Esta wiki sirve como un portal de acceso rápido a los recursos más importantes del proyecto.
 
-## Propósito
+Toda la **documentación detallada, interactiva y actualizada** se encuentra en nuestro sitio de **GitHub Pages**.
 
-El Servicio Core es el componente central para la gestión financiera y contable, proporcionando funcionalidades esenciales como:
+## ➡️ [Acceder a la Documentación Principal](https://eterea-services.github.io/ETEREA.core-service/)
 
-- Gestión de transferencias entre negocios
-- Control de movimientos contables y valores
-- Administración de cotizaciones de monedas
-- Gestión de artículos y rubros
-- Integración con otros servicios del sistema
+---
 
-## Navegación Rápida
+### Accesos Directos a GitHub
 
-- [[Milestones]]
-- [[Issues-Activos]]
-- [[Issues-Cerrados]]
+*   **[Issues](https://github.com/ETEREA-services/ETEREA.core-service/issues)**: Ver todos los issues, abiertos y cerrados.
+*   **[Pull Requests](https://github.com/ETEREA-services/ETEREA.core-service/pulls)**: Ver todos los Pull Requests.
+*   **[Milestones](https://github.com/ETEREA-services/ETEREA.core-service/milestones)**: Ver el progreso de los hitos del proyecto.
