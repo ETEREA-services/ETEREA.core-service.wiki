@@ -1,5 +1,72 @@
 # Issues Cerrados - Servicio Core
 
+## #100: chore(release): Prepare for version 0.4.0
+**Creado:** 2025-07-05T15:00:46+00:00
+**Cerrado:** 2025-07-05T15:01:41+00:00
+
+**Milestone:** Módulo Ventas
+
+**Labels:** documentation, release
+
+## Descripción
+Este Pull Request finaliza la preparación para el lanzamiento de la versión `0.4.0`. Actualiza la versión del proyecto y la documentación correspondiente para reflejar los nuevos cambios.
+
+Este PR cierra el Issue #99.
+
+## Cambios Realizados
+- [x] Se incrementó la versión en `pom.xml` de `0.3.0` a `0.4.0`.
+- [x] Se actualizó la "badge" de la versión en `README.md`.
+- [x] Se añadió la sección `[0.4.0]` al `CHANGELOG.md` con el resumen de los cambios desde el último lanzamiento.
+
+## Impacto Potencial
+- [ ] No se esperan impactos negativos. Este PR solo actualiza la metainformación y la documentación del proyecto.
+- [ ] No se requieren cambios en variables de entorno ni migraciones.
+
+## Verificación
+Para verificar los cambios:
+1.  `git checkout 99-release-preparar-lanzamiento-de-la-versión-040`
+2.  Revisar el contenido de los siguientes archivos para confirmar las actualizaciones:
+    - `pom.xml`
+    - `README.md`
+    - `CHANGELOG.md`
+3.  Ejecutar `mvn clean install` para asegurar que el proyecto compila correctamente con la nueva versión.
+
+## Notas Adicionales
+Este PR es el último paso antes de etiquetar y lanzar la versión `0.4.0`.
+
+
+---
+
+## #99: Release: Preparar lanzamiento de la versión 0.4.0
+**Creado:** 2025-07-05T14:54:21+00:00
+**Cerrado:** 2025-07-05T15:01:41+00:00
+
+**Milestone:** Módulo Ventas
+
+**Labels:** documentation, release
+
+## Resumen
+
+Este PR integra los cambios necesarios para el lanzamiento de la versión `0.4.0`.
+
+## Cambios Realizados
+
+- **Actualización de Versión:**
+  - `pom.xml`: Versión actualizada de `0.3.0` a `0.4.0`.
+  - `README.md`: Badge de versión actualizada a `0.4.0`.
+- **Documentación:**
+  - `CHANGELOG.md`: Se ha añadido una nueva entrada para la versión `0.4.0` detallando las nuevas características, correcciones y refactorizaciones incluidas desde el último lanzamiento.
+
+## Contexto de Commits
+
+Los cambios se basan en el trabajo realizado después de la versión `0.3.0`, culminando en el commit de preparación para el lanzamiento:
+
+- `8f233f8` - chore(release): prepare for version 0.3.0
+- `37d707c` - Merge pull request #98 from ETEREA-services/97-release-030-changes-and-updates
+
+
+---
+
 ## #98: chore(release): prepare for version 0.3.0
 **Creado:** 2025-07-02T22:40:53+00:00
 **Cerrado:** 2025-07-02T22:41:28+00:00
